@@ -1,0 +1,36 @@
+## Whenever we discuss a design, I want you to answer these four questions:
+
+1.What problem are we trying to solve?
+2.What solutions can we think of?
+3.What are the trade-offs of each?
+4.Why did we choose this one?
+
+Most candidates answer:
+"We used Observer Pattern."
+
+You'll answer:
+"Initially we evaluated direct calls and polling. Direct calls created tight coupling, while polling caused unnecessary CPU usage and risked missing transient events. Since we needed one producer and multiple independent consumers, we chose a publish–subscribe model with an Event Bus."
+
+## What is coupling?
+Coupling is the degree to which one module must know about another module in order to do its own job.
+
+## Disadvantage of direct function calls?
+Direct function calls are actually the fastest way to communicate in C++.The problem is not efficiency.The problem is maintainability and scalability. Direct function calls create tight coupling and reduce extensibility.
+
+## What does introducing interfaces do?
+Interfaces don't hide implementation for the sake of hiding it. They define a stable contract while allowing implementations to change independently.
+
+## Design Principle (SOLID principle) Dependency Inversion Principle (the "D" in SOLID).
+It says, in simplified terms:
+High-level modules should not depend on low-level modules. Both should depend on abstractions.
+
+## What is an API?
+Api is a contract. It says "If you call me correctly, I promise this behavior." It doesn't say how.
+
+## Choose your data structures based on usage patterns, not familiarity.
+
+## What is Subscription?
+Subscription represents ownership of a registration inside EventBus.
+
+## What is type erasure:
+We erase the concrete type just enough to store different types together, then recover the type when we know which event we're dealing with.
