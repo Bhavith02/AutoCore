@@ -5,6 +5,7 @@
 #include <typeindex>
 #include <unordered_map>
 #include <utility>
+#include <stdexcept>
 #include "EventChannel.hpp"
 #include "IEventBus.hpp"
 #include "IEventChannel.hpp"
@@ -36,9 +37,14 @@ private:
 template <typename Event, typename Callback>
 Subscription EventBus::subscribe(Callback&& callback)
 {
-    if (!callback)
+    //construct and check the callback wrapper before allocating an ID or creating a channel. Throw std::invalid_argument if it’s empty
+    typename EventChannel<Event>::Callback cb{
+        std::forward<Callback>(callback)
+    };
+
+    if (nullptr == cb)
     {
-        return Subscription{};
+        throw std::invalid_argument("Callback function cannot be empty.");
     }
 
     SubscriptionId id = nextSubscriptionId_++;
@@ -60,7 +66,7 @@ Subscription EventBus::subscribe(Callback&& callback)
         return Subscription{};
     }
 
-    channel->subscribe(id, std::forward<Callback>(callback));
+    channel->subscribe(id, cb);
 
     subscriptionIndex_.emplace(id, channel);
 

@@ -3,6 +3,7 @@
 #include <functional>
 #include <unordered_map>
 #include <utility>
+#include <vector>
 
 #include "EventTypes.hpp"
 #include "IEventChannel.hpp"
@@ -41,9 +42,16 @@ void EventChannel<Event>::unsubscribe(SubscriptionId id)
 template <typename Event>
 void EventChannel<Event>::publish(const Event& event)
 {
+    std::vector<Callback> callbacks;
+    callbacks.reserve(subscribers_.size());
     for (const auto& [id, callback] : subscribers_)
     {
         (void)id;
+        callbacks.push_back(callback);
+    }
+
+    for (const auto& callback : callbacks)
+    {
         callback(event);
     }
 }
