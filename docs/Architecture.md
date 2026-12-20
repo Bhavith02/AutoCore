@@ -39,19 +39,23 @@ The project is structured so each major responsibility lives in its own module, 
 | Module | Directory | Responsibility |
 |--------|-----------|----------------|
 | `main` | `src/` | Composition root: wires modules together and drives the simulation loop. |
-| `common` | `src/common/` | Shared types (`VehicleData`, `CrashEvent`, `CrashSeverity`) and the `Logger` utility. |
-| `vehicle` | `src/vehicle/` | `VehicleSimulator`: background thread that mutates telemetry (speed, heading, lat/lon, timestamp) on a 1 s tick. |
-| `recorder` | `src/recorder/` | `EventRecorder`: thread-safe bounded ring buffer (deque) storing recent `VehicleData`. |
-| `crash` | `src/crash/` | `CrashDetector`: simulates impact force and classifies crash severity. |
-| `ecall` | `src/ecall/` | `ECallManager`: state machine over `ECallState`; `ECallState` enum. |
+| `common` | `include/autocore/common/` | Shared `VehicleData`, `CrashReport`, and `CrashSeverity` types. |
+| `events` | `include/autocore/events/` | Small typed events such as `CrashEvent` for EventBus delivery. |
+| `framework` | `include/autocore/framework/` | Typed EventBus, event channels, interfaces, and RAII subscriptions. |
+| `logger` | `include/autocore/logger/` | Public `Logger` declaration; implementation is in `src/common/`. |
+| `vehicle` | `include/autocore/vehicle/`, `src/vehicle/` | `VehicleSimulator` API and implementation. |
+| `recorder` | `include/autocore/recorder/`, `src/recorder/` | `EventRecorder`: bounded history of vehicle snapshots. |
+| `crash` | `include/autocore/crash/`, `src/crash/` | `CrashDetector`: currently simulates impact force and classifies severity. |
+| `ecall` | `include/autocore/ecall/`, `src/ecall/` | `ECallManager` and its `ECallState` lifecycle. |
 | `gnss` | `src/gnss/` | *(placeholder)* future GNSS/positioning module. |
 | `psap` | `src/psap/` | *(placeholder)* future Public Safety Answering Point module. |
 
-## Key Data Types (`src/common`)
+## Key Data Types (`include/autocore/common` and `include/autocore/events`)
 
-- **`VehicleData`** — snapshot of vehicle state: `latitude`, `longitude`, `speedKmph`, `heading`, `timestamp` (ms since epoch).
+- **`VehicleData`** — snapshot of vehicle state: `latitude`, `longitude`, `speedKmph`, `heading`, signed `longitudinalAccelerationMps2`, and `timestamp` (ms since epoch).
 - **`CrashSeverity`** — `LOW`, `MEDIUM`, `HIGH`.
-- **`CrashEvent`** — full crash record: `timestamp`, `impactForce`, `severity`, plus the `VehicleData` at the moment of impact.
+- **`CrashReport`** — detailed crash result: `timestamp`, `impactForce`, `severity`, plus the `VehicleData` at the moment of impact.
+- **`CrashEvent`** — small EventBus notification with `timestamp` and `impact`.
 - **`ECallState`** — eCall lifecycle: `IDLE → TRIGGERED → DIALING → CONNECTED → MSD_TRANSMISSION → VOICE_CALL → CALL_ENDED → IDLE`.
 
 ## Threading & Concurrency
@@ -66,15 +70,15 @@ The project is structured so each major responsibility lives in its own module, 
 
 1. `VehicleSimulator::start()` launches the telemetry thread.
 2. Main loop samples `vehicle.getCurrentData()` every 1 s and calls `recorder.record(data)` (10 iterations).
-3. A final `VehicleData` snapshot is taken and `crashDetector.simulateCrash(...)` produces a `CrashEvent` with a random impact force in `[10, 50]`.
-4. `manager.triggerECall(crashEvent)` runs the eCall state machine with timed transitions.
+3. A final `VehicleData` snapshot is taken and `crashDetector.simulateCrash(...)` produces a `CrashReport` with a random impact force in `[10, 50]`.
+4. `manager.triggerECall(crashReport)` runs the eCall state machine with timed transitions.
 5. `vehicle.stop()` joins the telemetry thread and the program exits.
 
 ## Design Principles Followed
 
 - **Single Responsibility** — each module has one clear job.
 - **Encapsulation** — internal state (buffers, threads, mutexes) is hidden behind small public interfaces.
-- **Loose coupling** — modules talk to each other through plain data types (`VehicleData`, `CrashEvent`), not through each other's internals.
+- **Loose coupling** — modules exchange data types (`VehicleData`, `CrashReport`, and `CrashEvent`), not each other's internals.
 - **Thread safety** — shared mutable state is protected by mutexes / atomics.
 
 ## Build & Run
@@ -90,7 +94,7 @@ The executable target is named `autocore`.
 
 ## Planned Extensions
 
-- **GNSS module** (`src/gnss/`) — richer positioning / sensor fusion.
-- **PSAP module** (`src/psap/`) — outbound call handling toward a public safety answering point.
+- **GNSS module** (`include/autocore/gnss/`, `src/gnss/`) — richer positioning / sensor fusion.
+- **PSAP module** (`include/autocore/psap/`, `src/psap/`) — outbound call handling toward a public safety answering point.
 - **Event Bus** — decouple producers (vehicle) from consumers (recorder, detector, analytics) via publish–subscribe (see `DesignDecisions.md`).
 

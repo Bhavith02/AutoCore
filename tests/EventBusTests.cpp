@@ -5,8 +5,8 @@
 #include <functional>
 #include <stdexcept>
 #include <utility>
-#include "framework/EventBus.hpp"
-#include "events/CrashEvent.hpp"
+#include "autocore/framework/EventBus.hpp"
+#include "autocore/events/CrashEvent.hpp"
 
 TEST(EventBusTests, SubscriberReceivesPublishedCrashEvent) {
     autocore::EventBus eventBus;

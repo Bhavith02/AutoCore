@@ -1,5 +1,8 @@
-#include "EventRecorder.hpp"
-#include "../common/Logger.hpp"
+#include "autocore/recorder/EventRecorder.hpp"
+#include "autocore/logger/Logger.hpp"
+
+namespace autocore
+{
 
 EventRecorder::EventRecorder(std::size_t bufferSize)
     : m_bufferSize(bufferSize)
@@ -24,3 +27,5 @@ std::deque<VehicleData> EventRecorder::getRecordedData()
 
     return m_buffer;
 }
+
+} // namespace autocore

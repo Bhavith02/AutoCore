@@ -1,9 +1,9 @@
-#include "crash/CrashDetector.hpp"
-#include "recorder/EventRecorder.hpp"
-#include "vehicle/VehicleSimulator.hpp"
-#include "ecall/ECallManager.hpp"
-#include "../include/framework/EventBus.hpp"
-#include "../include/events/CrashEvent.hpp"
+#include "autocore/crash/CrashDetector.hpp"
+#include "autocore/recorder/EventRecorder.hpp"
+#include "autocore/vehicle/VehicleSimulator.hpp"
+#include "autocore/ecall/ECallManager.hpp"
+#include "autocore/framework/EventBus.hpp"
+#include "autocore/events/CrashEvent.hpp"
 
 #include <chrono>
 #include <iostream>
@@ -11,10 +11,10 @@
 
 int main()
 {
-    // VehicleSimulator vehicle;
-    // EventRecorder recorder(30);
-    // CrashDetector crashDetector;
-    // ECallManager manager;
+    // autocore::VehicleSimulator vehicle;
+    // autocore::EventRecorder recorder(30);
+    // autocore::CrashDetector crashDetector;
+    // autocore::ECallManager manager;
 
     // vehicle.start();
 
@@ -23,14 +23,14 @@ int main()
     //     std::this_thread::sleep_for(
     //         std::chrono::seconds(1));
 
-    //     VehicleData data = vehicle.getCurrentData();
+    //     autocore::VehicleData data = vehicle.getCurrentData();
 
     //     recorder.record(data);
     // }
 
-    // VehicleData crashData = vehicle.getCurrentData();
+    // autocore::VehicleData crashData = vehicle.getCurrentData();
 
-    // CrashEvent crash =
+    // autocore::CrashReport crash =
     //     crashDetector.simulateCrash(crashData);
 
     // std::cout

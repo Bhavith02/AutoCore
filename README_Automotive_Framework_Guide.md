@@ -186,7 +186,7 @@ The user has been implementing and compiling the code in VS Code/WSL2. Preserve 
 
 - Modern C++ (target C++17 or C++20; inspect the current CMake configuration).
 - `main()` should primarily perform construction and wiring.
-- Shared event definitions belong in an `include/events/` area rather than inside the module that happens to produce them.
+- Shared event definitions belong in `include/autocore/events/` rather than inside the module that happens to produce them.
 - EventBus is independent of `VehicleSimulator`, `Recorder`, and `CrashDetector`.
 - The event API is type-specific, e.g. `subscribe<CrashEvent>(callback)`.
 - Crash detection and eCall triggering are distinct concepts. A `CrashEvent` means a crash was detected; the eCall module decides what action to take.
@@ -201,26 +201,42 @@ The user has been implementing and compiling the code in VS Code/WSL2. Preserve 
 - `dynamic_cast` recovers the matching concrete `EventChannel<Event>` from the type-erased base pointer.
 - The user should understand the ownership and lifetime rules, not merely copy these patterns.
 
-### Current / expected framework files
+### Public header layout
 
-The following is the structure discussed so far. Check the repository because filenames or locations may have changed:
+Public headers live under `include/autocore/`, grouped by responsibility. Implementations remain under `src/`; private implementation headers may stay next to their `.cpp` files.
 
 ```text
-CrashRecorderAndECallSimulator/
+AutoCore/
 ├── CMakeLists.txt
-├── README.md
 ├── include/
-│   ├── events/
-│   │   └── CrashEvent.hpp
-│   └── framework/
-│       ├── EventBus.hpp
-│       ├── EventChannel.hpp
-│       ├── EventTypes.hpp
-│       ├── IEventBus.hpp
-│       ├── IEventChannel.hpp
-│       └── Subscription.hpp
+│   └── autocore/
+│       ├── common/
+│       │   ├── CrashReport.hpp
+│       │   └── VehicleData.hpp
+│       ├── crash/
+│       │   └── CrashDetector.hpp
+│       ├── ecall/
+│       │   ├── ECallManager.hpp
+│       │   └── ECallState.hpp
+│       ├── events/
+│       │   └── CrashEvent.hpp
+│       ├── framework/
+│       │   ├── EventBus.hpp
+│       │   ├── EventChannel.hpp
+│       │   ├── EventTypes.hpp
+│       │   ├── IEventBus.hpp
+│       │   ├── IEventChannel.hpp
+│       │   └── Subscription.hpp
+│       ├── logger/
+│       │   └── Logger.hpp
+│       ├── recorder/
+│       │   └── EventRecorder.hpp
+│       └── vehicle/
+│           └── VehicleSimulator.hpp
 ├── src/
 │   └── ...
+├── tests/
+│   └── EventBusTests.cpp
 └── build/
 ```
 
@@ -586,22 +602,16 @@ Do not mark a feature complete merely because code was written; it should compil
 
 ### Current status / next step
 
-- [x] Initial framework architecture discussed.
-- [x] `CrashEvent` data contract created.
-- [x] `EventChannel<Event>` subscription storage and dispatch structure created.
-- [x] `IEventChannel` type-erasure interface created and extended with `unsubscribe`.
-- [x] `IEventBus` minimal unsubscription contract created.
-- [x] `Subscription` RAII ownership, move semantics, and invalid state designed/implemented.
-- [x] EventBus channel storage and subscription index designed/implemented.
-- [x] EventBus subscribe path implemented and compiled according to the working session.
-- [x] EventBus unsubscribe path implemented and compiled according to the working session.
-- [ ] Verify/add EventBus publish implementation and compile.
-- [ ] Test the EventBus lifecycle and edge cases.
-- [ ] Implement VehicleSimulator.
-- [ ] Implement Recorder.
-- [ ] Implement CrashDetector.
-- [ ] Implement eCall workflow.
-- [ ] Integrate Logger and end-to-end scenario.
-- [ ] Add tests, polish CMake, and final documentation.
+- [x] Typed EventBus subscribe, publish, and unsubscribe.
+- [x] RAII `Subscription` ownership, move construction, and move assignment.
+- [x] GoogleTest/CTest setup and tests for dispatch, type isolation, RAII, and moves.
+- [x] Snapshot callback dispatch: subscription changes during dispatch apply to the next publish.
+- [x] Explicit policies: empty callbacks throw `std::invalid_argument`; callback exceptions propagate immediately.
+- [x] Organize public headers under `include/autocore/` and implementations under `src/`.
+- [x] Add signed longitudinal acceleration to `VehicleData` and initialize it to zero.
+- [ ] Replace the thread-based random simulator with deterministic step/scenario input.
+- [ ] Make crash detection use vehicle measurements and publish `CrashEvent`.
+- [ ] Connect Recorder and ECallManager through the intended event flow.
+- [ ] Add focused module and end-to-end tests; polish CMake targets and documentation.
 
-**Immediate next action:** inspect the current workspace, verify `EventBus::publish()`, and compile. Do not start the next module until EventBus behaviour has been tested.
+**Immediate next action:** design and implement one deterministic simulator step, then compile and test it before integrating other modules.

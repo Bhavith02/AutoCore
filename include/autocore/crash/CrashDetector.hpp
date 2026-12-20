@@ -1,13 +1,16 @@
 #pragma once
 
-#include "../common/Events.hpp"
+#include "autocore/common/CrashReport.hpp"
+
+namespace autocore
+{
 
 class CrashDetector
 {
 public:
     CrashDetector();
 
-    CrashEvent simulateCrash(const VehicleData& vehicleData);
+    CrashReport simulateCrash(const VehicleData& vehicleData);
 
 private:
     CrashSeverity determineSeverity(double impactForce);
@@ -15,3 +18,5 @@ private:
 private:
     double m_crashThreshold;
 };
+
+} // namespace autocore

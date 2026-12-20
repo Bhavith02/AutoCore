@@ -1,8 +1,11 @@
 #pragma once
 
-#include "Types.hpp"
+#include "VehicleData.hpp"
 
 #include <cstdint>
+
+namespace autocore
+{
 
 enum class CrashSeverity
 {
@@ -11,7 +14,7 @@ enum class CrashSeverity
     HIGH
 };
 
-struct CrashEvent
+struct CrashReport
 {
     std::uint64_t timestamp;
 
@@ -21,3 +24,5 @@ struct CrashEvent
 
     VehicleData vehicleData;
 };
+
+} // namespace autocore

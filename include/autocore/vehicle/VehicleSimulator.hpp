@@ -1,10 +1,13 @@
 #pragma once
 
-#include "../common/Types.hpp"
+#include "autocore/common/VehicleData.hpp"
 
 #include <atomic>
 #include <mutex>
 #include <thread>
+
+namespace autocore
+{
 
 class VehicleSimulator
 {
@@ -29,3 +32,5 @@ private:
 
     VehicleData m_currentData;
 };
+
+} // namespace autocore

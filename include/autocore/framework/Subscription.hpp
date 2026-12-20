@@ -1,5 +1,5 @@
 #include <cstdint>
-#include "../framework/EventTypes.hpp"
+#include "EventTypes.hpp"
 
 namespace autocore
 {

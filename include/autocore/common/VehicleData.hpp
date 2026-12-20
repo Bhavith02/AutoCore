@@ -2,6 +2,9 @@
 
 #include <cstdint>
 
+namespace autocore
+{
+
 struct VehicleData
 {
     double latitude;
@@ -11,5 +14,9 @@ struct VehicleData
 
     double heading;
 
+    double longitudinalAccelerationMps2;
+
     std::uint64_t timestamp;
 };
+
+} // namespace autocore

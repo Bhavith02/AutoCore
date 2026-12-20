@@ -56,7 +56,7 @@ The "D" in SOLID. In simplified terms:
 - **Interview angle:** "How would you store a rolling window of sensor data?" → fixed-size deque, pop-front/push-back.
 
 ### Crash Detection
-- `CrashDetector::simulateCrash()` returns a `CrashEvent` with random impact force in `[10, 50]`.
+- `CrashDetector::simulateCrash()` returns a `CrashReport` with random impact force in `[10, 50]`.
 - Severity thresholds: `< 20` LOW, `20–35` MEDIUM, `≥ 35` HIGH.
 - **Interview angle:** "How do you classify continuous values into discrete levels?" → documented thresholds + enum.
 

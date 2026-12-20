@@ -1,15 +1,19 @@
-#include "ECallManager.hpp"
-#include "../common/Logger.hpp"
+#include "autocore/ecall/ECallManager.hpp"
+#include "autocore/logger/Logger.hpp"
+
 #include <thread>
 #include <chrono>
+
+namespace autocore
+{
 
 ECallManager::ECallManager() : m_state(ECallState::IDLE)
 {
 }
 
-void ECallManager::triggerECall(const CrashEvent& event)
+void ECallManager::triggerECall(const CrashReport& report)
 {
-    (void)event;      // We'll use it later
+    (void)report;      // We'll use it later
 
     transitionTo(ECallState::TRIGGERED);
 
@@ -68,3 +72,5 @@ void ECallManager::transitionTo(ECallState state)
             break;
     }
 }
+
+} // namespace autocore

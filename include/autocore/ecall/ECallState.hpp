@@ -1,5 +1,8 @@
 #pragma once
 
+namespace autocore
+{
+
 enum class ECallState
 {
     IDLE,
@@ -10,3 +13,5 @@ enum class ECallState
     VOICE_CALL,
     CALL_ENDED
 };
+
+} // namespace autocore

@@ -1,10 +1,13 @@
 #pragma once
 
-#include "../common/Types.hpp"
+#include "autocore/common/VehicleData.hpp"
 
 #include <cstddef>
 #include <deque>
 #include <mutex>
+
+namespace autocore
+{
 
 class EventRecorder
 {
@@ -22,3 +25,5 @@ private:
 
     std::mutex m_mutex;
 };
+
+} // namespace autocore

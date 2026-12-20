@@ -1,13 +1,16 @@
-#include "CrashDetector.hpp"
+#include "autocore/crash/CrashDetector.hpp"
 
 #include <random>
+
+namespace autocore
+{
 
 CrashDetector::CrashDetector()
     : m_crashThreshold(20.0)
 {
 }
 
-CrashEvent CrashDetector::simulateCrash(
+CrashReport CrashDetector::simulateCrash(
     const VehicleData& vehicleData)
 {
     static std::default_random_engine generator;
@@ -18,14 +21,14 @@ CrashEvent CrashDetector::simulateCrash(
 
     const double impactForce = distribution(generator);
 
-    CrashEvent event{};
+    CrashReport report{};
 
-    event.timestamp = vehicleData.timestamp;
-    event.impactForce = impactForce;
-    event.severity = determineSeverity(impactForce);
-    event.vehicleData = vehicleData;
+    report.timestamp = vehicleData.timestamp;
+    report.impactForce = impactForce;
+    report.severity = determineSeverity(impactForce);
+    report.vehicleData = vehicleData;
 
-    return event;
+    return report;
 }
 
 CrashSeverity CrashDetector::determineSeverity(
@@ -47,3 +50,5 @@ CrashSeverity CrashDetector::determineSeverity(
 
     return severity;
 }
+
+} // namespace autocore

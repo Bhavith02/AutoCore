@@ -1,11 +1,14 @@
-#include "VehicleSimulator.hpp"
+#include "autocore/vehicle/VehicleSimulator.hpp"
 
-#include "../common/Logger.hpp"
+#include "autocore/logger/Logger.hpp"
 
 #include <chrono>
 #include <iomanip>
 #include <random>
 #include <sstream>
+
+namespace autocore
+{
 
 VehicleSimulator::VehicleSimulator()
     : m_running(false)
@@ -16,6 +19,8 @@ VehicleSimulator::VehicleSimulator()
     m_currentData.speedKmph = 60.0;
     m_currentData.heading = 0.0;
     m_currentData.timestamp = 0;
+
+    m_currentData.longitudinalAccelerationMps2 = 0.0;
 }
 
 VehicleSimulator::~VehicleSimulator()
@@ -105,3 +110,5 @@ void VehicleSimulator::simulationLoop()
             std::chrono::seconds(1));
     }
 }
+
+} // namespace autocore

@@ -1,7 +1,8 @@
-#include "../../include/framework/Subscription.hpp"
-#include "../../include/framework/IEventBus.hpp"
+#include "autocore/framework/Subscription.hpp"
+#include "autocore/framework/IEventBus.hpp"
 
-using namespace autocore;
+namespace autocore
+{
 
 Subscription::Subscription() : owner_(nullptr), id_(InvalidSubscription)
 {
@@ -43,3 +44,5 @@ Subscription& Subscription::operator=(Subscription&& other) noexcept
     }
     return *this;
 }
+
+} // namespace autocore

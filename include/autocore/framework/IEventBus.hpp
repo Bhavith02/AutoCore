@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../framework/EventTypes.hpp"
+#include "EventTypes.hpp"
 
 namespace autocore
 {

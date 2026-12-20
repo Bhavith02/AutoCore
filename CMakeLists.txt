@@ -36,6 +36,11 @@ add_executable(
     src/framework/Subscription.cpp
 )
 
+target_include_directories(autocore
+    PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}/include
+)
+
 add_executable(
     autocore_test
 
